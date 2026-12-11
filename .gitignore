@@ -1,0 +1,11 @@
+# Données : les fichiers bruts ne sont pas versionnés (licence Banque mondiale, taille)
+data/raw/*
+!data/raw/README.md
+data/clean/*
+!data/clean/.gitkeep
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+.DS_Store
+docs/codebook_microdata_2025.pdf

@@ -1,0 +1,11 @@
+pandas>=2.2
+numpy>=1.26
+matplotlib>=3.8
+seaborn>=0.13
+scipy>=1.11
+scikit-learn>=1.4
+pyreadstat>=1.2      # lecture des fichiers Stata/SPSS de la Banque mondiale
+tabulate>=0.9        # tableaux Markdown des rapports d'inventaire
+openpyxl>=3.1        # lecture des fichiers Excel (base agrégée Findex, IMF FAS)
+streamlit>=1.35
+jupyter

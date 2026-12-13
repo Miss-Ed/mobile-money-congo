@@ -1,0 +1,69 @@
+pays,critere,categorie,part,n
+Cameroun,Sexe,Femme,48.0,543
+Cameroun,Sexe,Homme,62.6,457
+RDC,Sexe,Femme,28.3,440
+RDC,Sexe,Homme,41.5,560
+Congo,Sexe,Femme,47.2,506
+Congo,Sexe,Homme,55.9,494
+Gabon,Sexe,Femme,57.4,497
+Gabon,Sexe,Homme,65.7,503
+Cameroun,Âge,15-24,54.4,367
+Cameroun,Âge,25-34,61.0,281
+Cameroun,Âge,35-44,56.6,176
+Cameroun,Âge,45-54,58.5,82
+Cameroun,Âge,55-64,41.9,54
+Cameroun,Âge,65+,34.1,40
+RDC,Âge,15-24,29.5,373
+RDC,Âge,25-34,39.0,295
+RDC,Âge,35-44,40.8,162
+RDC,Âge,45-54,41.2,88
+RDC,Âge,55-64,44.5,50
+RDC,Âge,65+,15.0,32
+Congo,Âge,15-24,53.6,298
+Congo,Âge,25-34,56.4,260
+Congo,Âge,35-44,49.6,197
+Congo,Âge,45-54,54.1,118
+Congo,Âge,55-64,40.2,74
+Congo,Âge,65+,38.0,53
+Gabon,Âge,15-24,59.1,251
+Gabon,Âge,25-34,65.2,313
+Gabon,Âge,35-44,71.1,222
+Gabon,Âge,45-54,63.6,109
+Gabon,Âge,55-64,49.9,66
+Gabon,Âge,65+,44.1,39
+Cameroun,Études,Primaire ou moins,36.7,359
+Cameroun,Études,Secondaire et plus,73.5,635
+RDC,Études,Primaire ou moins,14.5,99
+RDC,Études,Secondaire et plus,43.4,901
+Congo,Études,Primaire ou moins,37.7,269
+Congo,Études,Secondaire et plus,62.2,728
+Gabon,Études,Primaire ou moins,50.6,326
+Gabon,Études,Secondaire et plus,72.5,669
+Cameroun,Revenu (quintile),1,25.1,165
+Cameroun,Revenu (quintile),2,53.7,166
+Cameroun,Revenu (quintile),3,62.4,189
+Cameroun,Revenu (quintile),4,65.5,192
+Cameroun,Revenu (quintile),5,68.7,288
+RDC,Revenu (quintile),1,15.3,114
+RDC,Revenu (quintile),2,30.7,141
+RDC,Revenu (quintile),3,37.5,197
+RDC,Revenu (quintile),4,42.9,245
+RDC,Revenu (quintile),5,49.0,303
+Congo,Revenu (quintile),1,35.6,161
+Congo,Revenu (quintile),2,45.3,140
+Congo,Revenu (quintile),3,58.4,189
+Congo,Revenu (quintile),4,63.1,203
+Congo,Revenu (quintile),5,55.5,307
+Gabon,Revenu (quintile),1,48.5,146
+Gabon,Revenu (quintile),2,57.2,162
+Gabon,Revenu (quintile),3,66.8,186
+Gabon,Revenu (quintile),4,62.3,196
+Gabon,Revenu (quintile),5,73.4,310
+Cameroun,Milieu,Rural,43.7,500
+Cameroun,Milieu,Urbain,67.2,500
+RDC,Milieu,Rural,25.2,400
+RDC,Milieu,Urbain,44.1,600
+Congo,Milieu,Rural,43.9,440
+Congo,Milieu,Urbain,58.1,560
+Gabon,Milieu,Rural,56.6,490
+Gabon,Milieu,Urbain,66.2,510

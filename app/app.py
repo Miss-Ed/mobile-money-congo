@@ -47,6 +47,8 @@ STYLE = f"""
 .carte.solde {{background: {SAPIN}; text-align: center;}}
 .carte.solde .libelle, .carte.solde .detail {{color: #D1FAE5; min-height: 0;}}
 .carte.solde .chiffre {{color: {CITRON}; font-size: 4rem;}}
+.carte.verdict .chiffre {{font-size: 2.4rem; margin: 0.4rem 0;}}
+.carte.verdict .detail {{font-size: 1.1rem;}}
 </style>
 """
 
@@ -142,23 +144,28 @@ elif page == "Mobile money et banque":
 
 elif page == "Simulateur":
     st.title("Quelle chance d'avoir du mobile money ?", anchor=False)
+    st.write("Décrivez une personne en répondant aux questions, puis regardez ce que le modèle prévoit.")
     coefs = pd.read_csv(TABLES / "modele_coefficients.csv", index_col=0)["coef"]
-    with st.container(border=True):
-        c1, c2 = st.columns(2)
-        pays = c1.selectbox("Pays", list(COULEURS))
-        age = c1.selectbox("Âge", ["15-24", "25-34", "35-44", "45-54", "55-64", "65+"])
-        revenus = {"Parmi les 20 % les plus pauvres": "1", "Modeste": "2", "Moyen": "3", "Aisé": "4", "Parmi les 20 % les plus aisés": "5"}
-        choix_revenu = c1.selectbox("Revenu (par rapport aux autres habitants du pays)", list(revenus))
-        revenu = revenus[choix_revenu]
-        sexe = c2.selectbox("Sexe", ["Femme", "Homme"])
-        etudes = c2.selectbox("Études", ["Primaire ou moins", "Secondaire et plus"])
-        milieu = c2.selectbox("Milieu", ["Rural", "Urbain"])
-    noms_findex = {"Congo": "Congo, Rep.", "Cameroun": "Cameroon", "Gabon": "Gabon", "RDC": "Congo, Dem. Rep."}
-    colonnes = [f"sexe_{sexe}", f"tranche_age_{age}", f"educ_groupe_{etudes}", f"inc_q_{revenu}", f"urbanicity_{milieu}", f"economy_{noms_findex[pays]}"]
-    score = coefs["constante"] + sum(coefs.get(c, 0) for c in colonnes)
-    proba = 1 / (1 + np.exp(-score))
-    carte("Probabilité d'avoir un compte mobile money", f"{proba:.0%}".replace("%", " %"), classe="carte solde")
-    st.caption("Estimation d'une régression logistique pondérée (Global Findex 2025). Elle montre un lien avec le profil, pas une cause, et se trompe pour environ une personne sur trois.")
+    revenus = {"Parmi les 20 % les plus pauvres": "1", "Modeste": "2", "Moyen": "3", "Aisé": "4", "Parmi les 20 % les plus aisés": "5"}
+    with st.form("questionnaire"):
+        age = st.selectbox("1. Quel âge a la personne ?", ["15-24", "25-34", "35-44", "45-54", "55-64", "65+"])
+        sexe = st.radio("2. Est-ce une femme ou un homme ?", ["Femme", "Homme"], horizontal=True)
+        etudes = st.radio("3. Quel est son niveau d'études ?", ["Primaire ou moins", "Secondaire et plus"], horizontal=True)
+        choix_revenu = st.selectbox("4. Quel est son revenu, par rapport aux autres habitants du pays ?", list(revenus))
+        milieu = st.radio("5. Vit-elle en ville ou à la campagne ?", ["Rural", "Urbain"], horizontal=True)
+        pays = st.selectbox("6. Dans quel pays vit-elle ?", list(COULEURS))
+        valide = st.form_submit_button("Voir le résultat", type="primary", width="stretch")
+    if valide:
+        noms_findex = {"Congo": "Congo, Rep.", "Cameroun": "Cameroon", "Gabon": "Gabon", "RDC": "Congo, Dem. Rep."}
+        colonnes = [f"sexe_{sexe}", f"tranche_age_{age}", f"educ_groupe_{etudes}", f"inc_q_{revenus[choix_revenu]}", f"urbanicity_{milieu}", f"economy_{noms_findex[pays]}"]
+        score = coefs["constante"] + sum(coefs.get(c, 0) for c in colonnes)
+        proba = 1 / (1 + np.exp(-score))
+        if proba >= 0.5:
+            verdict = "A probablement du mobile money"
+        else:
+            verdict = "N'a probablement pas de mobile money"
+        carte("Selon le modèle, cette personne…", verdict, f"Probabilité estimée : {proba:.0%}".replace("%", " %"), classe="carte solde verdict")
+        st.caption("Le modèle répond « a probablement du mobile money » quand la probabilité dépasse 50 %. Estimation d'une régression logistique pondérée (Global Findex 2025). Elle montre un lien avec le profil, pas une cause, et se trompe pour environ une personne sur trois.")
 
 elif page == "Méthode et limites":
     st.markdown((Path(__file__).resolve().parents[1] / "docs" / "methode_et_limites.md").read_text(encoding="utf-8"))

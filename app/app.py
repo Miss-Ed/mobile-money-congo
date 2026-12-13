@@ -8,14 +8,45 @@ import streamlit as st
 
 TABLES = Path(__file__).resolve().parents[1] / "reports" / "tables"
 COULEURS = {"Congo": "darkorange", "Cameroun": "forestgreen", "Gabon": "royalblue", "RDC": "crimson"}
+plt.rcParams.update({
+    "axes.spines.top": False,
+    "axes.spines.right": False,
+    "axes.edgecolor": "lightgray",
+    "axes.grid": True,
+    "axes.grid.axis": "y",
+    "axes.axisbelow": True,
+    "grid.color": "gainsboro",
+    "grid.linewidth": 0.6,
+    "text.color": "#0F172A",
+    "axes.labelcolor": "#0F172A",
+    "xtick.color": "#475569",
+    "ytick.color": "#475569",
+    "legend.frameon": False,
+    "font.size": 11,
+})
 
 st.set_page_config(page_title="Le mobile money au Congo", layout="wide")
 
 page = st.sidebar.radio("Page", ["Accueil", "Évolution", "Qui l'utilise ?", "Mobile money et banque", "Simulateur", "Méthode et limites"])
 
 if page == "Accueil":
-    st.title("Le mobile money au Congo")
+    st.title("Le mobile money au Congo", anchor=False)
     st.write("Comment le mobile money progresse-t-il au Congo par rapport au Cameroun, au Gabon et à la RDC, et qui l'utilise ?")
+    c1, c2, c3 = st.columns(3)
+    with c1.container(border=True):
+        st.caption("Adultes du Congo avec du mobile money en 2024")
+        st.markdown("## 51,6 %")
+        st.markdown(":green[↑ 45 points de plus qu'en 2017]")
+    with c2.container(border=True):
+        st.caption("Utilisateurs congolais du mobile money sans compte en banque")
+        st.markdown("## 79 %")
+        st.markdown(":green[Pour eux, c'est leur seul compte]")
+    with c3.container(border=True):
+        st.caption("Chances d'avoir du mobile money avec des études secondaires")
+        st.markdown("## × 2,7")
+        st.markdown(":green[À profil égal]")
+    st.write("Cette application présente mon analyse des données du Global Findex 2025 de la Banque mondiale. Utilisez le menu à gauche pour voir l'évolution depuis 2011, le profil des utilisateurs, le lien avec la banque, et pour tester le modèle.")
+    st.caption("Source : Global Findex 2025, Banque mondiale. Pourcentages pondérés.")
 
 elif page == "Évolution":
     st.title("Évolution du mobile money et de la banque")
@@ -82,6 +113,9 @@ elif page == "Simulateur":
     proba = 1 / (1 + np.exp(-score))
     st.metric("Probabilité d'avoir un compte mobile money", f"{proba:.0%}")
     st.caption("Estimation d'une régression logistique pondérée (Global Findex 2025). Elle montre un lien avec le profil, pas une cause, et se trompe pour environ une personne sur trois.")
+
+elif page == "Méthode et limites":
+    st.markdown((Path(__file__).resolve().parents[1] / "docs" / "methode_et_limites.md").read_text(encoding="utf-8"))
 
 else:
     st.title(page)

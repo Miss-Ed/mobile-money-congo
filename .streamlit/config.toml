@@ -1,8 +1,19 @@
 [theme]
 base = "light"
-primaryColor = "#059669"
+primaryColor = "#1F7A4D"
 backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#ECFDF5"
+secondaryBackgroundColor = "#F0F7F2"
 textColor = "#0F172A"
-font = "sans serif"
+font = "sans-serif"
+headingFont = "Playfair Display:https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&display=swap, serif"
+headingFontWeights = 600
+headingFontSizes = ["2.4rem", "1.7rem", "1.35rem"]
 baseRadius = "large"
+borderColor = "#D7E8DD"
+
+[theme.sidebar]
+backgroundColor = "#0B3B2E"
+secondaryBackgroundColor = "#14513F"
+textColor = "#ECFDF5"
+primaryColor = "#C8F169"
+borderColor = "#14513F"

@@ -160,12 +160,18 @@ elif page == "Simulateur":
         colonnes = [f"sexe_{sexe}", f"tranche_age_{age}", f"educ_groupe_{etudes}", f"inc_q_{revenus[choix_revenu]}", f"urbanicity_{milieu}", f"economy_{noms_findex[pays]}"]
         score = coefs["constante"] + sum(coefs.get(c, 0) for c in colonnes)
         proba = 1 / (1 + np.exp(-score))
-        if proba >= 0.5:
-            verdict = "A probablement du mobile money"
+        if proba >= 0.70:
+            niveau, verdict = "Très probable", "Très probablement, cette personne a du mobile money"
+        elif proba >= 0.55:
+            niveau, verdict = "Probable", "Probablement, cette personne a du mobile money"
+        elif proba >= 0.45:
+            niveau, verdict = "Incertain", "Incertain : le modèle ne peut pas trancher"
+        elif proba >= 0.30:
+            niveau, verdict = "Peu probable", "Probablement, cette personne n'a pas de mobile money"
         else:
-            verdict = "N'a probablement pas de mobile money"
-        carte("Selon le modèle, cette personne…", verdict, f"Probabilité estimée : {proba:.0%}".replace("%", " %"), classe="carte solde verdict")
-        st.caption("Le modèle répond « a probablement du mobile money » quand la probabilité dépasse 50 %. Estimation d'une régression logistique pondérée (Global Findex 2025). Elle montre un lien avec le profil, pas une cause, et se trompe pour environ une personne sur trois.")
+            niveau, verdict = "Très peu probable", "Très probablement, cette personne n'a pas de mobile money"
+        carte("Selon le modèle…", verdict, f"Avoir du mobile money : {niveau.lower()}", classe="carte solde verdict")
+        st.caption("Très probable : 70 % de chances et plus. Probable : de 55 à 70 %. Incertain : de 45 à 55 %. Peu probable : de 30 à 45 %. Très peu probable : moins de 30 %. Estimation d'une régression logistique pondérée (Global Findex 2025). Elle montre un lien avec le profil, pas une cause, et se trompe pour environ une personne sur trois.")
 
 elif page == "Méthode et limites":
     st.markdown((Path(__file__).resolve().parents[1] / "docs" / "methode_et_limites.md").read_text(encoding="utf-8"))
